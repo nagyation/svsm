@@ -29,6 +29,10 @@ rustup toolchain install nightly
 rustup +nightly target add x86_64-unknown-none
 ```
 
+The tests also run a C program built statically against musl, which needs
+the `musl-gcc` wrapper, e.g. from the `musl-tools` package on Debian and
+Ubuntu. Another wrapper can be selected with `MUSL_CC=/path/to/musl-gcc`.
+
 Just like booting a regular build of the SVSM, this requires a QEMU version
 built as specified in the [INSTALL.md](../installation/INSTALL.md) document.
 The path to the QEMU binary must be passed to the relevant script (see below).

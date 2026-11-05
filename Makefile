@@ -69,6 +69,10 @@ IGVMMEASUREBIN = bin/igvmmeasure
 APROXY = "target/x86_64-unknown-linux-gnu/${TARGET_PATH}/aproxy"
 APROXYBIN = bin/aproxy
 
+# C compiler for the static musl test programs
+MUSL_CC ?= musl-gcc
+MUSL_CFLAGS ?= -static -no-pie -fno-pie -O2 -Wall -Wextra -Werror
+
 RUSTDOC_OUTPUT = target/x86_64-unknown-none/doc
 DOC_SITE = target/x86_64-unknown-none/site
 
@@ -153,6 +157,9 @@ bin/bldr.bin: bin
 bin/svsm-kernel.elf: bin
 	cargo build --package svsm --bin svsm ${CARGO_ARGS} ${SVSM_ARGS} --target=x86_64-unknown-none
 	objcopy -O elf64-x86-64 ${OBJCOPY_ELF_ARGS} ${SVSM_KERNEL_ELF} $@
+
+bin/musl_hello: user/musl_hello/hello.c | bin
+	$(MUSL_CC) $(MUSL_CFLAGS) -o $@ $<
 
 ${FS_BIN}: bin
 ifneq ($(FS_FILE), none)

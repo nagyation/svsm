@@ -161,6 +161,9 @@ bin/svsm-kernel.elf: bin
 bin/musl_hello: user/musl_hello/hello.c | bin
 	$(MUSL_CC) $(MUSL_CFLAGS) -o $@ $<
 
+bin/musl_exec: user/musl_hello/exec.c | bin
+	$(MUSL_CC) $(MUSL_CFLAGS) -o $@ $<
+
 ${FS_BIN}: bin
 ifneq ($(FS_FILE), none)
 	cp -f $(FS_FILE) ${FS_BIN}

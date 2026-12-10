@@ -51,6 +51,11 @@
                 "path": "/test/musl_hello",
                 "type": "make",
                 "output_file": "bin/musl_hello"
+            },
+            "musl_exec": {
+                "path": "/test/musl_exec",
+                "type": "make",
+                "output_file": "bin/musl_exec"
             }
         }
     }
